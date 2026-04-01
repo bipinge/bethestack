@@ -3,77 +3,92 @@ import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
-  Server, ArrowRightLeft, UserPlus, ShieldCheck, CreditCard, Scale,
-  Settings, Lightbulb, ArrowRight, CheckCircle,
+  Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket,
+  ArrowRight, CheckCircle,
 } from "lucide-react";
 
-const services = [
+const sections = [
   {
+    id: "infrastructure-operations",
     icon: Server,
-    title: "Infrastructure Optimization",
-    intro: "Maximize the performance and reliability of your existing server and hosting environment.",
-    problems: ["Slow page loads and high TTFB", "Resource bottlenecks and capacity issues", "Inefficient configurations", "Lack of monitoring and visibility"],
-    includes: ["Server performance audit and tuning", "Stack optimization (web server, database, caching)", "Resource right-sizing and capacity planning", "Monitoring and alerting setup"],
-    ideal: "Businesses experiencing performance issues, outgrowing their current setup, or wanting to proactively improve reliability.",
+    title: "Infrastructure & Operations",
+    intro: "Build, manage, and optimize server and hosting environments with senior-level operational expertise and hands-on technical execution.",
+    ideal: "SaaS platforms, eCommerce operations, hosting-dependent businesses, and growing digital companies that need reliable infrastructure without building a full internal team.",
+    services: [
+      { name: "Infrastructure Setup", desc: "Design and deploy production-ready infrastructure tailored to workload requirements." },
+      { name: "Cloud Cluster Setup", desc: "Configure and harden cloud environments with proper networking, storage, and compute." },
+      { name: "Bare Metal Server Management", desc: "Full lifecycle management of dedicated hardware environments." },
+      { name: "Server Management", desc: "Proactive monitoring, patching, updates, and operational oversight." },
+      { name: "Control Panel Installation & Optimization", desc: "Deploy, configure, and optimize hosting control panels for operational efficiency." },
+      { name: "Backup & Recovery Management", desc: "Implement and validate backup strategies with tested recovery procedures." },
+      { name: "Infrastructure Optimization", desc: "Performance tuning, capacity planning, and resource right-sizing." },
+    ],
+    details: ["Capacity Planning", "High Availability Design", "Monitoring & Alerting", "Patch & Maintenance Strategy", "Environment Review"],
+    outcomes: "Faster systems, reduced operational risk, predictable infrastructure costs, and environments built for long-term reliability.",
   },
   {
+    id: "migration-onboarding",
     icon: ArrowRightLeft,
-    title: "Migration Planning & Execution",
-    intro: "Move platforms, providers, or environments with confidence and minimal disruption.",
-    problems: ["Fear of downtime during migration", "Complex multi-service dependencies", "Data integrity risks", "Unclear rollback strategy"],
-    includes: ["Migration assessment and risk analysis", "Staged migration planning", "Environment preparation and testing", "Coordinated cutover and validation"],
-    ideal: "Companies changing hosting providers, moving to cloud, consolidating infrastructure, or upgrading platforms.",
+    title: "Migration & Onboarding",
+    intro: "Move platforms and onboard new environments with minimal disruption, structured planning, and validated handover.",
+    ideal: "Companies changing hosting providers, consolidating infrastructure, upgrading platforms, or agencies onboarding new client environments.",
+    services: [
+      { name: "Migration Execution", desc: "Coordinated platform moves with staged cutover and validation." },
+      { name: "New Environment Onboarding", desc: "Standardized setup, architecture review, and security baseline for new environments." },
+      { name: "Onboarding & Standardization", desc: "Consistent operational baselines, documentation, and access controls." },
+      { name: "Post-Migration Stabilization", desc: "Environment validation, performance verification, and ongoing support after transitions." },
+    ],
+    details: ["Pre-Migration Audit", "Rollback Planning", "Environment Validation", "Documentation & Handover"],
+    outcomes: "Smooth transitions, minimal downtime, documented environments, and stable operations from day one.",
   },
   {
-    icon: UserPlus,
-    title: "New Environment Onboarding",
-    intro: "Start every new environment or client engagement on a solid, secure, and documented foundation.",
-    problems: ["Inconsistent setup standards", "Security gaps in new deployments", "Missing documentation", "Unclear ownership and access controls"],
-    includes: ["Architecture review and baseline setup", "Access control and security hardening", "Documentation and runbooks", "Monitoring and backup configuration"],
-    ideal: "Agencies onboarding new clients, businesses spinning up new environments, or teams standardizing their operational baseline.",
-  },
-  {
+    id: "security-compliance",
     icon: ShieldCheck,
-    title: "Security Scanning & Hardening",
-    intro: "Identify and address security weaknesses before they become incidents.",
-    problems: ["Unknown vulnerabilities in production", "Outdated software and configurations", "Weak access controls", "No security baseline or review process"],
-    includes: ["Vulnerability scanning and assessment", "Configuration hardening", "Access control review", "Security baseline documentation and recommendations"],
-    ideal: "Businesses that handle sensitive data, face regulatory requirements, or want to proactively reduce their attack surface.",
+    title: "Security & Compliance",
+    intro: "Strengthen security posture and prepare for compliance requirements with practical, evidence-oriented technical work.",
+    ideal: "Regulated businesses, eCommerce platforms handling payment data, security-conscious organizations, and companies facing PCI DSS or NIS2 obligations.",
+    services: [
+      { name: "Security Hardening", desc: "Reduce attack surface through configuration hardening and access control improvements." },
+      { name: "Security Scanning", desc: "Vulnerability assessment and exposure identification across infrastructure." },
+      { name: "PCI DSS Readiness", desc: "Technical gap analysis, control implementation, and evidence-oriented preparation for PCI requirements." },
+      { name: "NIS2 Readiness", desc: "Security improvement and operational maturity alignment with NIS2 expectations." },
+      { name: "Compliance Gap Analysis", desc: "Identify technical gaps against compliance frameworks and prioritize remediation." },
+      { name: "Remediation Guidance", desc: "Practical remediation planning and implementation support for identified weaknesses." },
+    ],
+    details: ["Vulnerability Review", "Access Control Review", "Backup Integrity Review", "Baseline Hardening", "Exposure Reduction", "Security Configuration Review", "Logging & Visibility Improvements", "Evidence-Oriented Preparation"],
+    outcomes: "Stronger security controls, reduced risk exposure, and practical readiness for compliance requirements.",
+    note: "Beyond the Stack supports technical readiness, remediation, hardening, and alignment efforts. We do not issue formal certifications or provide legal compliance guarantees.",
   },
   {
-    icon: CreditCard,
-    title: "PCI DSS Readiness Support",
-    intro: "Prepare your systems and controls for PCI DSS requirements with practical technical remediation.",
-    problems: ["Unclear PCI scope and requirements", "Technical gaps in current controls", "Lack of evidence and documentation", "Remediation backlog"],
-    includes: ["Technical gap analysis", "Control implementation and hardening", "Evidence preparation support", "Remediation guidance and prioritization"],
-    ideal: "eCommerce businesses, payment processors, or any organization that handles cardholder data and needs to demonstrate PCI readiness.",
-    note: "Beyond the Stack supports technical readiness and remediation. We do not issue formal PCI DSS certifications.",
-  },
-  {
-    icon: Scale,
-    title: "NIS2 Readiness Support",
-    intro: "Align your infrastructure and operations with NIS2 expectations through practical security improvements.",
-    problems: ["Unclear NIS2 applicability and obligations", "Gaps in incident response and reporting", "Insufficient security controls", "Lack of operational maturity documentation"],
-    includes: ["Technical readiness assessment", "Security control gap analysis", "Incident response planning support", "Operational maturity improvements"],
-    ideal: "Essential and important entities under NIS2, businesses in EU-regulated sectors, or organizations proactively improving their security posture.",
-    note: "Beyond the Stack supports technical alignment and readiness. We do not provide legal certification services.",
-  },
-  {
-    icon: Settings,
-    title: "Ongoing Server Management",
-    intro: "Reliable, experienced operational support for your server and hosting infrastructure.",
-    problems: ["No dedicated infrastructure team", "Reactive-only incident handling", "Missed updates and patch cycles", "Growing technical debt"],
-    includes: ["Proactive server monitoring and maintenance", "Security patching and updates", "Performance optimization", "Incident response and escalation support"],
-    ideal: "Businesses that need experienced server management without the cost of a full-time hire, or teams that want to offload infrastructure operations.",
-  },
-  {
+    id: "advisory-modernization",
     icon: Lightbulb,
-    title: "Digital Transformation & AI-Enabled Advisory",
-    intro: "Practical modernization guidance with selective AI-enabled improvements where they add real value.",
-    problems: ["Legacy infrastructure holding back growth", "Manual processes that could be automated", "Unclear modernization priorities", "AI hype without practical application"],
-    includes: ["Infrastructure modernization assessment", "Workflow and process optimization", "AI-assisted operational improvements", "Technology roadmap and advisory"],
-    ideal: "Businesses ready to modernize their operations, automate where practical, and explore AI-enabled workflows without chasing hype.",
-    note: "AI services are practical and secondary — focused on operational improvement, not positioned as a primary offering.",
+    title: "Advisory & Modernization",
+    intro: "Strategic technical guidance for infrastructure modernization, operational maturity improvement, and selected AI-enabled operational enhancements.",
+    ideal: "Businesses ready to modernize infrastructure, improve operational practices, reduce technical debt, or explore practical AI-enabled workflows.",
+    services: [
+      { name: "Technical Advisory", desc: "Senior-level guidance on infrastructure decisions, architecture, and operations." },
+      { name: "Architecture Review", desc: "Evaluate current infrastructure design for resilience, scalability, and cost-efficiency." },
+      { name: "Digital Transformation Advisory", desc: "Practical modernization guidance across infrastructure, operations, and workflows." },
+      { name: "AI-Enabled Operations Advisory", desc: "Identify practical opportunities for AI-assisted operational improvements." },
+    ],
+    details: ["Hosting Strategy", "Cost/Performance Review", "Infrastructure Roadmapping", "Operational Maturity Review", "Risk Reduction Planning", "Platform Modernization", "Reliability Improvement Planning"],
+    outcomes: "Clearer technical direction, reduced complexity, and infrastructure aligned with business growth.",
+    note: "AI services are practical and operational — focused on real process improvement, not positioned as a primary offering.",
+  },
+  {
+    id: "platform-delivery",
+    icon: Rocket,
+    title: "Platform Delivery",
+    intro: "Structured deployment, launch readiness, and stable production operations for digital platforms and web applications.",
+    ideal: "Businesses launching new platforms, agencies needing reliable deployment infrastructure, and teams that need production-grade hosting with professional oversight.",
+    services: [
+      { name: "Website Deployment", desc: "Professional deployment with proper staging, testing, and production release processes." },
+      { name: "Hosting Setup", desc: "Server and hosting configuration optimized for the platform's requirements." },
+      { name: "Production Readiness", desc: "Pre-launch validation covering performance, security, monitoring, and backup." },
+      { name: "Ongoing Infrastructure Support", desc: "Continuous operational support, monitoring, and maintenance for production environments." },
+    ],
+    details: ["Staging Environment Setup", "SSL & DNS Configuration", "Performance Baseline", "Launch Checklist", "Post-Launch Monitoring"],
+    outcomes: "Reliable launches, stable production environments, and ongoing operational confidence.",
   },
 ];
 
@@ -88,64 +103,67 @@ const Services = () => (
             Our <span className="text-gradient">Services</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            Senior infrastructure expertise across optimization, migration, security, compliance readiness, and ongoing operations.
+            Senior infrastructure expertise across operations, migration, security, compliance readiness, advisory, and platform delivery.
           </p>
         </div>
       </section>
 
       <section className="py-16">
-        <div className="container mx-auto px-4 md:px-6 space-y-20">
-          {services.map((s, i) => (
-            <div key={s.title} id={s.title.toLowerCase().replace(/\s+/g, "-")} className="scroll-mt-24">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-1">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                      <s.icon className="text-primary" size={20} strokeWidth={1.5} />
-                    </div>
-                    <h2 className="font-heading text-xl font-bold text-foreground">{s.title}</h2>
+        <div className="container mx-auto px-4 md:px-6 space-y-24">
+          {sections.map((s, i) => (
+            <div key={s.id} id={s.id} className="scroll-mt-24">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                  <s.icon className="text-primary" size={22} strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h2 className="font-heading text-2xl font-bold text-foreground">{s.title}</h2>
+                </div>
+              </div>
+
+              <p className="text-muted-foreground leading-relaxed max-w-3xl mb-8">{s.intro}</p>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div className="lg:col-span-2">
+                  <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-4">Services</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {s.services.map((svc) => (
+                      <div key={svc.name} className="p-4 rounded-lg border border-border bg-card">
+                        <h4 className="text-sm font-semibold text-foreground mb-1">{svc.name}</h4>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{svc.desc}</p>
+                      </div>
+                    ))}
                   </div>
-                  <p className="text-muted-foreground leading-relaxed mb-4">{s.intro}</p>
-                  {s.note && (
-                    <p className="text-xs text-muted-foreground/70 italic border-l-2 border-primary/20 pl-3">{s.note}</p>
-                  )}
                 </div>
 
-                <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-5 rounded-lg border border-border bg-card">
-                    <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Problems solved</h3>
-                    <ul className="space-y-2">
-                      {s.problems.map((p) => (
-                        <li key={p} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <CheckCircle className="text-primary/60 mt-0.5 shrink-0" size={14} />
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="p-5 rounded-lg border border-border bg-card">
-                    <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">What's included</h3>
-                    <ul className="space-y-2">
-                      {s.includes.map((inc) => (
-                        <li key={inc} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <CheckCircle className="text-primary/60 mt-0.5 shrink-0" size={14} />
-                          {inc}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="space-y-4">
                   <div className="p-5 rounded-lg border border-border bg-card">
                     <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Ideal for</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{s.ideal}</p>
-                    <div className="mt-4">
-                      <Button variant="hero" size="sm" asChild>
-                        <Link to="/contact">Get Started <ArrowRight className="ml-1" size={14} /></Link>
-                      </Button>
-                    </div>
                   </div>
+
+                  <div className="p-5 rounded-lg border border-border bg-card">
+                    <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Outcomes</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{s.outcomes}</p>
+                  </div>
+
+                  {s.note && (
+                    <p className="text-xs text-muted-foreground/70 italic border-l-2 border-primary/20 pl-3">{s.note}</p>
+                  )}
+
+                  <Button variant="hero" size="sm" asChild>
+                    <Link to="/contact">Get Started <ArrowRight className="ml-1" size={14} /></Link>
+                  </Button>
                 </div>
               </div>
-              {i < services.length - 1 && <hr className="mt-20 border-border" />}
+
+              <div className="flex flex-wrap gap-2">
+                {s.details.map((d) => (
+                  <span key={d} className="text-xs text-muted-foreground bg-secondary px-3 py-1 rounded-full">{d}</span>
+                ))}
+              </div>
+
+              {i < sections.length - 1 && <hr className="mt-16 border-border" />}
             </div>
           ))}
         </div>
