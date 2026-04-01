@@ -1,18 +1,44 @@
 import { Link } from "react-router-dom";
 import {
-  Server, ArrowRightLeft, UserPlus, ShieldCheck, CreditCard, Scale,
-  Settings, Lightbulb, ArrowRight,
+  Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, ArrowRight,
 } from "lucide-react";
 
-const services = [
-  { icon: Server, title: "Infrastructure Optimization", desc: "Improve server efficiency, tune stack performance, reduce bottlenecks, and strengthen reliability." },
-  { icon: ArrowRightLeft, title: "Migration & Platform Transitions", desc: "Plan and execute migrations with minimal disruption, covering hosting moves, workload transitions, and environment changes." },
-  { icon: UserPlus, title: "New Client / Environment Onboarding", desc: "Standardize setup, review architecture, harden access, and create a stable operational baseline." },
-  { icon: ShieldCheck, title: "Security Scan & Hardening", desc: "Identify weaknesses, reduce attack surface, improve configurations, and strengthen operational security." },
-  { icon: CreditCard, title: "PCI DSS Readiness Support", desc: "Help teams prepare systems, controls, and remediation work for PCI-related requirements." },
-  { icon: Scale, title: "NIS2 Readiness Support", desc: "Support technical readiness, gap identification, security improvement, and operational maturity aligned with NIS2 expectations." },
-  { icon: Settings, title: "Ongoing Server Management", desc: "Reliable operational support for businesses that need experienced oversight of server and hosting environments." },
-  { icon: Lightbulb, title: "Digital Transformation & Technical Advisory", desc: "Practical modernization guidance across infrastructure, operations, workflows, and selected AI-enabled services." },
+const categories = [
+  {
+    icon: Server,
+    title: "Infrastructure & Operations",
+    desc: "Build, manage, and optimize server and hosting environments with senior-level operational expertise.",
+    points: ["Infrastructure & cloud cluster setup", "Bare metal & server management", "Control panel optimization", "Backup & recovery management", "Infrastructure optimization"],
+    to: "/services#infrastructure-operations",
+  },
+  {
+    icon: ArrowRightLeft,
+    title: "Migration & Onboarding",
+    desc: "Move platforms and onboard new environments with minimal disruption and structured handover.",
+    points: ["Migration execution & cutover planning", "New environment onboarding", "Standardization & documentation", "Post-migration stabilization"],
+    to: "/services#migration-onboarding",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security & Compliance",
+    desc: "Strengthen security posture and prepare for compliance requirements with practical technical work.",
+    points: ["Security hardening & scanning", "PCI DSS readiness support", "NIS2 readiness support", "Compliance gap analysis", "Remediation guidance"],
+    to: "/services#security-compliance",
+  },
+  {
+    icon: Lightbulb,
+    title: "Advisory & Modernization",
+    desc: "Strategic technical guidance for infrastructure modernization and operational maturity.",
+    points: ["Technical advisory & architecture review", "Digital transformation advisory", "AI-enabled operations advisory", "Infrastructure roadmapping"],
+    to: "/services#advisory-modernization",
+  },
+  {
+    icon: Rocket,
+    title: "Platform Delivery",
+    desc: "Structured deployment, launch readiness, and stable production operations for digital platforms.",
+    points: ["Website deployment", "Hosting setup & configuration", "Production readiness", "Ongoing infrastructure support"],
+    to: "/services#platform-delivery",
+  },
 ];
 
 const ServicesOverview = () => (
@@ -25,18 +51,26 @@ const ServicesOverview = () => (
         Optimize. Secure. Migrate. Modernize.
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {services.map((s) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categories.map((cat) => (
           <div
-            key={s.title}
+            key={cat.title}
             className="group flex flex-col p-6 rounded-lg border border-border bg-card hover:border-primary/30 hover:bg-surface-hover transition-all duration-300"
           >
-            <s.icon className="text-primary mb-4" size={28} strokeWidth={1.5} />
-            <h3 className="font-heading text-sm font-semibold text-foreground mb-2">{s.title}</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed flex-1">{s.desc}</p>
+            <cat.icon className="text-primary mb-4" size={28} strokeWidth={1.5} />
+            <h3 className="font-heading text-base font-semibold text-foreground mb-2">{cat.title}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">{cat.desc}</p>
+            <ul className="space-y-1.5 flex-1 mb-4">
+              {cat.points.map((p) => (
+                <li key={p} className="text-xs text-muted-foreground flex items-start gap-2">
+                  <span className="w-1 h-1 rounded-full bg-primary mt-1.5 shrink-0" />
+                  {p}
+                </li>
+              ))}
+            </ul>
             <Link
-              to="/services"
-              className="inline-flex items-center gap-1 text-xs text-primary mt-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              to={cat.to}
+              className="inline-flex items-center gap-1 text-xs text-primary mt-auto opacity-0 group-hover:opacity-100 transition-opacity"
             >
               Learn more <ArrowRight size={12} />
             </Link>

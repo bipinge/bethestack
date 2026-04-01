@@ -1,11 +1,15 @@
 import { Link } from "react-router-dom";
+import logo from "@/assets/logo.png";
 
 const Footer = () => (
   <footer className="border-t border-border bg-card">
     <div className="container mx-auto px-4 md:px-6 py-16">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
-          <h3 className="font-heading text-lg font-bold text-foreground mb-3">Beyond the Stack</h3>
+          <div className="flex items-center gap-2.5 mb-3">
+            <img src={logo} alt="Beyond the Stack" className="h-7 w-auto" loading="lazy" />
+            <h3 className="font-heading text-lg font-bold text-foreground">Beyond the Stack</h3>
+          </div>
           <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
             Beyond the Stack helps businesses optimize, secure, migrate, and modernize critical infrastructure with senior-level technical expertise.
           </p>
@@ -15,8 +19,8 @@ const Footer = () => (
           <h4 className="text-sm font-semibold text-foreground mb-4">Navigation</h4>
           <ul className="space-y-2">
             {[
-              { label: "Home", to: "/" },
               { label: "Services", to: "/services" },
+              { label: "Case Studies", to: "/case-studies" },
               { label: "About", to: "/about" },
               { label: "Contact", to: "/contact" },
             ].map((link) => (
