@@ -5,13 +5,19 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Index from "./pages/Index.tsx";
-import Services from "./pages/Services.tsx";
-import About from "./pages/About.tsx";
-import Contact from "./pages/Contact.tsx";
-import CaseStudies from "./pages/CaseStudies.tsx";
-import CaseStudyDetail from "./pages/CaseStudyDetail.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import Index from "./pages/Index";
+import Services from "./pages/Services";
+import About from "./pages/About";
+import ContactPage from "./pages/ContactPage";
+import CaseStudies from "./pages/CaseStudies";
+import CaseStudyDetail from "./pages/CaseStudyDetail";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminCaseStudies from "./pages/admin/AdminCaseStudies";
+import AdminCaseStudyForm from "./pages/admin/AdminCaseStudyForm";
+import AdminSelectedWork from "./pages/admin/AdminSelectedWork";
+import AdminSelectedWorkForm from "./pages/admin/AdminSelectedWorkForm";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -34,9 +40,15 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/case-studies" element={<AdminCaseStudies />} />
+          <Route path="/admin/case-studies/:id" element={<AdminCaseStudyForm />} />
+          <Route path="/admin/selected-work" element={<AdminSelectedWork />} />
+          <Route path="/admin/selected-work/:id" element={<AdminSelectedWorkForm />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import { Phone, MessageCircle } from "lucide-react";
+import logo from "@/assets/bts-logo.jpg";
 
 const Footer = () => (
   <footer className="border-t border-border bg-card">
@@ -7,7 +8,7 @@ const Footer = () => (
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5 mb-3">
-            <img src={logo} alt="Beyond the Stack" className="h-7 w-auto" loading="lazy" />
+            <img src={logo} alt="Beyond the Stack" className="h-8 w-auto rounded-sm" loading="lazy" />
             <h3 className="font-heading text-lg font-bold text-foreground">Beyond the Stack</h3>
           </div>
           <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
@@ -37,20 +38,22 @@ const Footer = () => (
           <h4 className="text-sm font-semibold text-foreground mb-4">Connect</h4>
           <ul className="space-y-2">
             <li>
-              <a
-                href="mailto:hello@beyondthestack.com"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              >
-                hello@beyondthestack.com
+              <a href="mailto:hello@bethestack.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                hello@bethestack.com
               </a>
             </li>
             <li>
-              <a
-                href="https://linkedin.com/company/beyondthestack"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              >
+              <a href="tel:+919747676906" className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5">
+                <Phone size={13} /> +91 97476 76906
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/919747676906" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-green-400 transition-colors flex items-center gap-1.5">
+                <MessageCircle size={13} /> WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/company/beyondthestack" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 LinkedIn
               </a>
             </li>
