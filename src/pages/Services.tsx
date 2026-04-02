@@ -1,9 +1,9 @@
-import Navbar from "@/components/layout/Navbar";
+import SidebarLayout from "@/components/layout/SidebarLayout";
 import Footer from "@/components/layout/Footer";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
-  Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket,
+  Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
   ArrowRight, CheckCircle,
 } from "lucide-react";
 
@@ -73,7 +73,6 @@ const sections = [
     ],
     details: ["Hosting Strategy", "Cost/Performance Review", "Infrastructure Roadmapping", "Operational Maturity Review", "Risk Reduction Planning", "Platform Modernization", "Reliability Improvement Planning"],
     outcomes: "Clearer technical direction, reduced complexity, and infrastructure aligned with business growth.",
-    note: "AI services are practical and operational — focused on real process improvement, not positioned as a primary offering.",
   },
   {
     id: "platform-delivery",
@@ -90,101 +89,107 @@ const sections = [
     details: ["Staging Environment Setup", "SSL & DNS Configuration", "Performance Baseline", "Launch Checklist", "Post-Launch Monitoring"],
     outcomes: "Reliable launches, stable production environments, and ongoing operational confidence.",
   },
+  {
+    id: "managed-support",
+    icon: Headset,
+    title: "Managed Support & Reliability",
+    intro: "Maintain service continuity with practical operational support, troubleshooting, and reliability-focused assistance for production environments.",
+    ideal: "Businesses requiring ongoing technical support, incident response coordination, or proactive infrastructure monitoring without building an internal operations team.",
+    services: [
+      { name: "Troubleshooting & Issue Resolution", desc: "Rapid identification and resolution of server, hosting, and infrastructure issues." },
+      { name: "Incident Response Coordination", desc: "Structured response to service disruptions with clear communication and resolution." },
+      { name: "Service Health Monitoring", desc: "Proactive monitoring of critical services with alerting and escalation." },
+      { name: "Maintenance & Patch Support", desc: "Scheduled maintenance, updates, and security patching for production environments." },
+      { name: "Operational Continuity Support", desc: "Ongoing operational oversight ensuring stable, reliable service delivery." },
+    ],
+    details: ["Escalation Procedures", "Monitoring Stack Setup", "Runbook Development", "SLA Management", "Status Page Setup"],
+    outcomes: "Reduced downtime, faster incident resolution, proactive issue prevention, and confidence in operational reliability.",
+  },
 ];
 
 const Services = () => (
-  <>
-    <Navbar />
-    <main>
-      <section className="pt-32 pb-16 grid-pattern relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background" />
-        <div className="container relative mx-auto px-4 md:px-6">
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-4">
-            Our <span className="text-gradient">Services</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl">
-            Senior infrastructure expertise across operations, migration, security, compliance readiness, advisory, and platform delivery.
-          </p>
-        </div>
-      </section>
+  <SidebarLayout>
+    <section className="pt-20 pb-16 grid-pattern relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background" />
+      <div className="container relative mx-auto px-4 md:px-6">
+        <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-4">
+          Our <span className="text-gradient">Services</span>
+        </h1>
+        <p className="text-lg text-muted-foreground max-w-2xl">
+          Senior infrastructure expertise across operations, migration, security, compliance readiness, advisory, and platform delivery.
+        </p>
+      </div>
+    </section>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4 md:px-6 space-y-24">
-          {sections.map((s, i) => (
-            <div key={s.id} id={s.id} className="scroll-mt-24">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                  <s.icon className="text-primary" size={22} strokeWidth={1.5} />
-                </div>
-                <div>
-                  <h2 className="font-heading text-2xl font-bold text-foreground">{s.title}</h2>
-                </div>
+    <section className="py-16">
+      <div className="container mx-auto px-4 md:px-6 space-y-24">
+        {sections.map((s, i) => (
+          <div key={s.id} id={s.id} className="scroll-mt-24">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <s.icon className="text-primary" size={22} strokeWidth={1.5} />
               </div>
-
-              <p className="text-muted-foreground leading-relaxed max-w-3xl mb-8">{s.intro}</p>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-                <div className="lg:col-span-2">
-                  <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-4">Services</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {s.services.map((svc) => (
-                      <div key={svc.name} className="p-4 rounded-lg border border-border bg-card">
-                        <h4 className="text-sm font-semibold text-foreground mb-1">{svc.name}</h4>
-                        <p className="text-xs text-muted-foreground leading-relaxed">{svc.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="p-5 rounded-lg border border-border bg-card">
-                    <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Ideal for</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{s.ideal}</p>
-                  </div>
-
-                  <div className="p-5 rounded-lg border border-border bg-card">
-                    <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Outcomes</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{s.outcomes}</p>
-                  </div>
-
-                  {s.note && (
-                    <p className="text-xs text-muted-foreground/70 italic border-l-2 border-primary/20 pl-3">{s.note}</p>
-                  )}
-
-                  <Button variant="hero" size="sm" asChild>
-                    <Link to="/contact">Get Started <ArrowRight className="ml-1" size={14} /></Link>
-                  </Button>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {s.details.map((d) => (
-                  <span key={d} className="text-xs text-muted-foreground bg-secondary px-3 py-1 rounded-full">{d}</span>
-                ))}
-              </div>
-
-              {i < sections.length - 1 && <hr className="mt-16 border-border" />}
+              <h2 className="font-heading text-2xl font-bold text-foreground">{s.title}</h2>
             </div>
-          ))}
-        </div>
-      </section>
 
-      <section className="py-24 bg-card">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h2 className="font-heading text-3xl font-bold mb-4">
-            Not sure which service fits?
-          </h2>
-          <p className="text-muted-foreground max-w-lg mx-auto mb-8">
-            Tell us what you're dealing with and we'll recommend the right approach.
-          </p>
-          <Button variant="hero" size="lg" asChild>
-            <Link to="/contact">Book a Consultation <ArrowRight className="ml-1" size={18} /></Link>
-          </Button>
-        </div>
-      </section>
-    </main>
+            <p className="text-muted-foreground leading-relaxed max-w-3xl mb-8">{s.intro}</p>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+              <div className="lg:col-span-2">
+                <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-4">Services</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {s.services.map((svc) => (
+                    <div key={svc.name} className="p-4 rounded-lg border border-border bg-card">
+                      <h4 className="text-sm font-semibold text-foreground mb-1">{svc.name}</h4>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{svc.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="p-5 rounded-lg border border-border bg-card">
+                  <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Ideal for</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{s.ideal}</p>
+                </div>
+                <div className="p-5 rounded-lg border border-border bg-card">
+                  <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-3">Outcomes</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{s.outcomes}</p>
+                </div>
+                {"note" in s && s.note && (
+                  <p className="text-xs text-muted-foreground/70 italic border-l-2 border-primary/20 pl-3">{s.note}</p>
+                )}
+                <Button variant="hero" size="sm" asChild>
+                  <Link to="/contact">Get Started <ArrowRight className="ml-1" size={14} /></Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {s.details.map((d) => (
+                <span key={d} className="text-xs text-muted-foreground bg-secondary px-3 py-1 rounded-full">{d}</span>
+              ))}
+            </div>
+
+            {i < sections.length - 1 && <hr className="mt-16 border-border" />}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section className="py-24 bg-card">
+      <div className="container mx-auto px-4 md:px-6 text-center">
+        <h2 className="font-heading text-3xl font-bold mb-4">Not sure which service fits?</h2>
+        <p className="text-muted-foreground max-w-lg mx-auto mb-8">
+          Tell us what you're dealing with and we'll recommend the right approach.
+        </p>
+        <Button variant="hero" size="lg" asChild>
+          <Link to="/contact">Book a Consultation <ArrowRight className="ml-1" size={18} /></Link>
+        </Button>
+      </div>
+    </section>
     <Footer />
-  </>
+  </SidebarLayout>
 );
 
 export default Services;
