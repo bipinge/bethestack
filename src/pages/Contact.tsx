@@ -31,15 +31,40 @@ const reasons = [
 
 const Contact = () => {
   const { toast } = useToast();
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [website, setWebsite] = useState("");
+  const [service, setService] = useState("");
+  const [timeline, setTimeline] = useState("");
+  const [description, setDescription] = useState("");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    toast({
-      title: "Message received",
-      description: "We'll review your inquiry and respond within one business day.",
-    });
+
+    if (!name.trim() || !email.trim() || !description.trim()) {
+      toast({
+        title: "Missing fields",
+        description: "Please fill in all required fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const lines = [
+      "Hello, I would like to contact BeTheStack.",
+      "",
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+    ];
+    if (company.trim()) lines.push(`Company: ${company.trim()}`);
+    if (website.trim()) lines.push(`Website: ${website.trim()}`);
+    if (service) lines.push(`Service Needed: ${service}`);
+    if (timeline) lines.push(`Timeline: ${timeline}`);
+    lines.push("", `Message: ${description.trim()}`);
+
+    const message = encodeURIComponent(lines.join("\n"));
+    window.open(`https://wa.me/919747676906?text=${message}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -60,82 +85,78 @@ const Contact = () => {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
-              {submitted ? (
-                <div className="p-12 rounded-lg border border-primary/20 bg-card text-center">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
-                    <Send className="text-primary" size={28} />
-                  </div>
-                  <h2 className="font-heading text-2xl font-bold mb-3">Thank you</h2>
-                  <p className="text-muted-foreground">
-                    We've received your inquiry and will respond within one business day with a practical next step.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="name" className="text-sm font-medium text-foreground mb-1.5 block">Name *</label>
-                      <Input id="name" required placeholder="Your name" className="bg-card border-border" />
-                    </div>
-                    <div>
-                      <label htmlFor="company" className="text-sm font-medium text-foreground mb-1.5 block">Company</label>
-                      <Input id="company" placeholder="Company name" className="bg-card border-border" />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="email" className="text-sm font-medium text-foreground mb-1.5 block">Email *</label>
-                      <Input id="email" type="email" required placeholder="you@company.com" className="bg-card border-border" />
-                    </div>
-                    <div>
-                      <label htmlFor="website" className="text-sm font-medium text-foreground mb-1.5 block">Website / Domain</label>
-                      <Input id="website" placeholder="yoursite.com" className="bg-card border-border" />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="service" className="text-sm font-medium text-foreground mb-1.5 block">Service Needed</label>
-                      <Select>
-                        <SelectTrigger className="bg-card border-border">
-                          <SelectValue placeholder="Select a service" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {serviceOptions.map((opt) => (
-                            <SelectItem key={opt} value={opt.toLowerCase().replace(/\s+/g, "-")}>{opt}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <label htmlFor="timeline" className="text-sm font-medium text-foreground mb-1.5 block">Preferred Timeline</label>
-                      <Select>
-                        <SelectTrigger className="bg-card border-border">
-                          <SelectValue placeholder="Select timeline" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="urgent">Urgent (within days)</SelectItem>
-                          <SelectItem value="soon">Soon (within weeks)</SelectItem>
-                          <SelectItem value="planned">Planned (1-3 months)</SelectItem>
-                          <SelectItem value="exploring">Just exploring</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="name" className="text-sm font-medium text-foreground mb-1.5 block">Name *</label>
+                    <Input id="name" required placeholder="Your name" className="bg-card border-border" value={name} onChange={(e) => setName(e.target.value)} />
                   </div>
                   <div>
-                    <label htmlFor="description" className="text-sm font-medium text-foreground mb-1.5 block">Brief Description *</label>
-                    <Textarea
-                      id="description"
-                      required
-                      rows={5}
-                      placeholder="Describe your situation, challenges, or what you need help with..."
-                      className="bg-card border-border resize-none"
-                    />
+                    <label htmlFor="company" className="text-sm font-medium text-foreground mb-1.5 block">Company</label>
+                    <Input id="company" placeholder="Company name" className="bg-card border-border" value={company} onChange={(e) => setCompany(e.target.value)} />
                   </div>
-                  <Button variant="hero" size="lg" type="submit">
-                    Send Inquiry <Send className="ml-1" size={16} />
-                  </Button>
-                </form>
-              )}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="email" className="text-sm font-medium text-foreground mb-1.5 block">Email *</label>
+                    <Input id="email" type="email" required placeholder="you@company.com" className="bg-card border-border" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  </div>
+                  <div>
+                    <label htmlFor="website" className="text-sm font-medium text-foreground mb-1.5 block">Website / Domain</label>
+                    <Input id="website" placeholder="yoursite.com" className="bg-card border-border" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="service" className="text-sm font-medium text-foreground mb-1.5 block">Service Needed</label>
+                    <Select value={service} onValueChange={setService}>
+                      <SelectTrigger className="bg-card border-border">
+                        <SelectValue placeholder="Select a service" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {serviceOptions.map((opt) => (
+                          <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label htmlFor="timeline" className="text-sm font-medium text-foreground mb-1.5 block">Preferred Timeline</label>
+                    <Select value={timeline} onValueChange={setTimeline}>
+                      <SelectTrigger className="bg-card border-border">
+                        <SelectValue placeholder="Select timeline" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Urgent (within days)">Urgent (within days)</SelectItem>
+                        <SelectItem value="Soon (within weeks)">Soon (within weeks)</SelectItem>
+                        <SelectItem value="Planned (1-3 months)">Planned (1-3 months)</SelectItem>
+                        <SelectItem value="Just exploring">Just exploring</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="description" className="text-sm font-medium text-foreground mb-1.5 block">Brief Description *</label>
+                  <Textarea
+                    id="description"
+                    required
+                    rows={5}
+                    placeholder="Describe your situation, challenges, or what you need help with..."
+                    className="bg-card border-border resize-none"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                  />
+                </div>
+                <Button variant="hero" size="lg" type="submit">
+                  Send via WhatsApp <MessageCircle className="ml-1" size={16} />
+                </Button>
+                <p className="text-sm text-muted-foreground pt-1">
+                  Or you can directly mail us at{" "}
+                  <a href="mailto:contact@bethestack.com" className="text-primary hover:underline">
+                    contact@bethestack.com
+                  </a>
+                </p>
+              </form>
             </div>
 
             <div className="space-y-6">
@@ -167,7 +188,6 @@ const Contact = () => {
                 </p>
               </div>
 
-              {/* Emergency Support Card */}
               <div className="p-6 rounded-lg border border-primary/30 bg-primary/5">
                 <div className="flex items-center gap-2 mb-3">
                   <AlertTriangle className="text-primary" size={18} />
