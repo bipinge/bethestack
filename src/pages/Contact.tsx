@@ -153,8 +153,8 @@ const Contact = () => {
 
               <div className="p-6 rounded-lg border border-border bg-card">
                 <h3 className="font-heading text-base font-semibold text-foreground mb-3">Direct contact</h3>
-                <a href="mailto:hello@bethestack.com" className="text-sm text-primary hover:underline block mb-2">
-                  hello@bethestack.com
+                <a href="mailto:contact@bethestack.com" className="text-sm text-primary hover:underline block mb-2">
+                  contact@bethestack.com
                 </a>
                 <a href="tel:+919747676906" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1.5 mb-2">
                   <Phone size={14} /> +91 97476 76906
