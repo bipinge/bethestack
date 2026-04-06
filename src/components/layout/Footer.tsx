@@ -61,9 +61,14 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="mt-12 pt-8 border-t border-border text-center">
+    <div className="mt-12 pt-8 border-t border-border text-center">
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Beyond the Stack. All rights reserved.
+        </p>
+        <p className="text-xs text-muted-foreground mt-1">
+          <a href="https://www.techprovidence.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+            Tech Providence
+          </a>
         </p>
       </div>
     </div>

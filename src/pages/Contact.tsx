@@ -27,6 +27,7 @@ const reasons = [
   { icon: Clock, text: "Performance or uptime concerns" },
   { icon: Mail, text: "Compliance readiness support" },
   { icon: AlertTriangle, text: "Emergency infrastructure support" },
+  { icon: Phone, text: "Dedicated support to keep your business online" },
 ];
 
 const Contact = () => {
