@@ -45,9 +45,6 @@ const AdminLogin = () => {
           </Button>
         </form>
 
-        <p className="text-xs text-muted-foreground text-center mt-4">
-          Credentials: <strong className="text-foreground">admin</strong> / <strong className="text-foreground">BTS@2025!</strong>
-        </p>
       </div>
     </div>
   );

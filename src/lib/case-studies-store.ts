@@ -273,7 +273,7 @@ export function deleteSelectedWork(id: string): void {
 
 // Auth
 const AUTH_KEY = "bts_admin_auth";
-const ADMIN_CREDENTIALS = { username: "admin", password: "BTS@2025!" };
+const ADMIN_CREDENTIALS = { username: "admin", password: "6Hp8B4V#uu8O" };
 
 export function adminLogin(username: string, password: string): boolean {
   if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
