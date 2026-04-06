@@ -53,7 +53,7 @@ const Footer = () => (
               </a>
             </li>
             <li>
-              <a href="https://linkedin.com/company/beyondthestack" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              <a href="https://www.linkedin.com/company/tech-providence" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 LinkedIn
               </a>
             </li>
