@@ -1,3 +1,9 @@
+declare global {
+  interface Window {
+    tidioChatApi?: { open: () => void };
+  }
+}
+
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
