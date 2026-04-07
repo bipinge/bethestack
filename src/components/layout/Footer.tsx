@@ -10,13 +10,8 @@ const Footer = () => (
             <img src={logo} alt="Beyond the Stack" className="h-8 w-auto rounded-sm" loading="lazy" />
             <h3 className="font-heading text-lg font-bold text-foreground">Beyond the Stack</h3>
           </div>
-          <p className="text-sm text-muted-foreground max-w-md leading-relaxed mb-4">
-            Beyond the Stack helps businesses optimize, secure, migrate, and modernize critical infrastructure with senior-level technical expertise.
-          </p>
           <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
-            We're here to help! 💬<br />
-            For quick assistance, use our live chat or reach out via the contact form.<br />
-            Our team will respond as soon as possible.
+            Beyond the Stack helps businesses optimize, secure, migrate, and modernize critical infrastructure with senior-level technical expertise.
           </p>
         </div>
 

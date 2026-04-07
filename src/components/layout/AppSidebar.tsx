@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
-  BookOpen, Users, Mail, ArrowRight,
+  BookOpen, Users, Mail, ArrowRight, AlertTriangle,
 } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
@@ -95,6 +95,24 @@ const AppSidebar = () => {
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+
+        {/* Emergency Support */}
+        {!collapsed && (
+          <SidebarGroup>
+            <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Emergency</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <div className="px-3 space-y-2">
+                <a
+                  href="mailto:priority@bethestack.com"
+                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-primary transition-colors"
+                >
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  priority@bethestack.com
+                </a>
+              </div>
             </SidebarGroupContent>
           </SidebarGroup>
         )}

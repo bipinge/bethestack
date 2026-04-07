@@ -1,3 +1,9 @@
+declare global {
+  interface Window {
+    tidioChatApi?: { open: () => void };
+  }
+}
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -175,13 +181,36 @@ const Contact = () => {
 
               <div className="p-6 rounded-lg border border-border bg-card">
                 <h3 className="font-heading text-base font-semibold text-foreground mb-3">Get in touch</h3>
-                <a href="mailto:contact@bethestack.com" className="text-sm text-primary hover:underline block mb-3">
+                <a href="mailto:contact@bethestack.com" className="text-sm text-primary hover:underline block mb-2">
                   contact@bethestack.com
                 </a>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  We're here to help! 💬<br />
-                  For quick assistance, use our live chat or reach out via the contact form. Our team will respond as soon as possible.
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.tidioChatApi) {
+                      window.tidioChatApi.open();
+                    }
+                  }}
+                  className="text-sm text-primary hover:underline flex items-center gap-1.5 mb-3"
+                >
+                  <MessageCircle size={14} /> Live Chat
+                </button>
+                <p className="text-xs text-muted-foreground">
+                  We typically respond within one business day.
                 </p>
+              </div>
+
+              <div className="p-6 rounded-lg border border-primary/30 bg-primary/5">
+                <div className="flex items-center gap-2 mb-3">
+                  <AlertTriangle className="text-primary" size={18} />
+                  <h3 className="font-heading text-base font-semibold text-foreground">Emergency Support</h3>
+                </div>
+                <p className="text-xs text-muted-foreground mb-4">
+                  For critical infrastructure issues requiring immediate attention.
+                </p>
+                <a href="mailto:priority@bethestack.com" className="flex items-center gap-2 text-sm text-primary hover:underline">
+                  <Mail size={14} /> priority@bethestack.com
+                </a>
               </div>
             </div>
           </div>
