@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
-  BookOpen, Users, Mail, ArrowRight, AlertTriangle,
+  BookOpen, Users, Mail, ArrowRight, AlertTriangle, MessageCircle,
 } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
