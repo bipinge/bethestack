@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Phone, MessageCircle } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
 const Footer = () => (
@@ -11,8 +10,13 @@ const Footer = () => (
             <img src={logo} alt="Beyond the Stack" className="h-8 w-auto rounded-sm" loading="lazy" />
             <h3 className="font-heading text-lg font-bold text-foreground">Beyond the Stack</h3>
           </div>
-          <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+          <p className="text-sm text-muted-foreground max-w-md leading-relaxed mb-4">
             Beyond the Stack helps businesses optimize, secure, migrate, and modernize critical infrastructure with senior-level technical expertise.
+          </p>
+          <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+            We're here to help! 💬<br />
+            For quick assistance, use our live chat or reach out via the contact form.<br />
+            Our team will respond as soon as possible.
           </p>
         </div>
 
@@ -43,16 +47,6 @@ const Footer = () => (
               </a>
             </li>
             <li>
-              <a href="tel:+919747676906" className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5">
-                <Phone size={13} /> +91 97476 76906
-              </a>
-            </li>
-            <li>
-              <a href="https://wa.me/919747676906" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-green-400 transition-colors flex items-center gap-1.5">
-                <MessageCircle size={13} /> WhatsApp
-              </a>
-            </li>
-            <li>
               <a href="https://www.linkedin.com/company/tech-providence" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 LinkedIn
               </a>
@@ -61,7 +55,7 @@ const Footer = () => (
         </div>
       </div>
 
-    <div className="mt-12 pt-8 border-t border-border text-center">
+      <div className="mt-12 pt-8 border-t border-border text-center">
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Beyond the Stack. All rights reserved.
         </p>

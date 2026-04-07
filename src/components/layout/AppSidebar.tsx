@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
 import {
@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
-  BookOpen, Users, Mail, Phone, MessageCircle, ArrowRight,
+  BookOpen, Users, Mail, ArrowRight,
 } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
@@ -38,12 +38,10 @@ const serviceLinks = [
 const AppSidebar = () => {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
-  const location = useLocation();
 
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarContent className="pt-4">
-        {/* Logo */}
         <div className={`px-4 mb-6 ${collapsed ? "flex justify-center" : ""}`}>
           <Link to="/" className="flex items-center gap-2.5">
             <img src={logo} alt="Beyond the Stack" className={`${collapsed ? "h-8 w-8 rounded-md object-cover" : "h-9 w-auto rounded-md"}`} />
@@ -55,7 +53,6 @@ const AppSidebar = () => {
           </Link>
         </div>
 
-        {/* Main Nav */}
         <SidebarGroup>
           <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -79,7 +76,6 @@ const AppSidebar = () => {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* Service Areas */}
         {!collapsed && (
           <SidebarGroup>
             <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Service Areas</SidebarGroupLabel>
@@ -90,7 +86,7 @@ const AppSidebar = () => {
                     <SidebarMenuButton asChild>
                       <Link
                         to={item.url}
-                        className={`text-xs text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors`}
+                        className="text-xs text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors"
                       >
                         <item.icon className="mr-2 h-3.5 w-3.5" />
                         <span>{item.title}</span>
@@ -99,33 +95,6 @@ const AppSidebar = () => {
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
-
-        {/* Emergency Support */}
-        {!collapsed && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Emergency</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <div className="px-3 space-y-2">
-                <a
-                  href="tel:+919747676906"
-                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-primary transition-colors"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  +91 97476 76906
-                </a>
-                <a
-                  href="https://wa.me/919747676906"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-green-400 transition-colors"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  WhatsApp
-                </a>
-              </div>
             </SidebarGroupContent>
           </SidebarGroup>
         )}

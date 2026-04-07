@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, MessageCircle, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
 const navLinks = [
@@ -47,16 +47,6 @@ const MobileNav = () => {
                 {link.label}
               </Link>
             ))}
-
-            {/* Emergency contacts */}
-            <div className="mt-3 pt-3 border-t border-border space-y-2">
-              <a href="tel:+919747676906" className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground hover:text-foreground">
-                <Phone size={14} /> +91 97476 76906
-              </a>
-              <a href="https://wa.me/919747676906" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground hover:text-green-400">
-                <MessageCircle size={14} /> WhatsApp
-              </a>
-            </div>
 
             <div className="pt-3 px-4">
               <Button variant="hero" size="sm" className="w-full" asChild>
