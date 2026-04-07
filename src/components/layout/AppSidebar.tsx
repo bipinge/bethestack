@@ -16,7 +16,7 @@ import {
 import {
   Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
   BookOpen, Users, Mail, ArrowRight,
-} from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
 const mainNav = [
