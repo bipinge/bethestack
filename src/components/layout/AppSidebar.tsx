@@ -15,8 +15,8 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
-  BookOpen, Users, Mail, ArrowRight,
-import { AlertTriangle } from "lucide-react";
+  BookOpen, Users, Mail, ArrowRight, AlertTriangle,
+} from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
 const mainNav = [
