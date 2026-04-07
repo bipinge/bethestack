@@ -1,3 +1,9 @@
+declare global {
+  interface Window {
+    tidioChatApi?: { open: () => void };
+  }
+}
+
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
@@ -15,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
-  BookOpen, Users, Mail, ArrowRight, AlertTriangle,
+  BookOpen, Users, Mail, ArrowRight, AlertTriangle, MessageCircle,
 } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
@@ -112,6 +118,18 @@ const AppSidebar = () => {
                   <AlertTriangle className="h-3.5 w-3.5" />
                   priority@bethestack.com
                 </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.tidioChatApi) {
+                      window.tidioChatApi.open();
+                    }
+                  }}
+                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-primary transition-colors"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Live Chat
+                </button>
               </div>
             </SidebarGroupContent>
           </SidebarGroup>
