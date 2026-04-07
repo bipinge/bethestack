@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Send, Mail, Clock, Shield, ArrowRight, Phone, MessageCircle, AlertTriangle } from "lucide-react";
+import { Send, Mail, Clock, Shield, ArrowRight, MessageCircle, AlertTriangle, Headset } from "lucide-react";
 
 const serviceOptions = [
   "Infrastructure Optimization",
@@ -27,7 +27,7 @@ const reasons = [
   { icon: Clock, text: "Performance or uptime concerns" },
   { icon: Mail, text: "Compliance readiness support" },
   { icon: AlertTriangle, text: "Emergency infrastructure support" },
-  { icon: Phone, text: "Dedicated support to keep your business online" },
+  { icon: Headset, text: "Dedicated support to keep your business online" },
 ];
 
 const Contact = () => {
@@ -174,37 +174,14 @@ const Contact = () => {
               </div>
 
               <div className="p-6 rounded-lg border border-border bg-card">
-                <h3 className="font-heading text-base font-semibold text-foreground mb-3">Direct contact</h3>
-                <a href="mailto:contact@bethestack.com" className="text-sm text-primary hover:underline block mb-2">
+                <h3 className="font-heading text-base font-semibold text-foreground mb-3">Get in touch</h3>
+                <a href="mailto:contact@bethestack.com" className="text-sm text-primary hover:underline block mb-3">
                   contact@bethestack.com
                 </a>
-                <a href="tel:+919747676906" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1.5 mb-2">
-                  <Phone size={14} /> +91 97476 76906
-                </a>
-                <a href="https://wa.me/919747676906" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-green-400 flex items-center gap-1.5 mb-3">
-                  <MessageCircle size={14} /> WhatsApp
-                </a>
-                <p className="text-xs text-muted-foreground">
-                  We typically respond within one business day.
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  We're here to help! 💬<br />
+                  For quick assistance, use our live chat or reach out via the contact form. Our team will respond as soon as possible.
                 </p>
-              </div>
-
-              <div className="p-6 rounded-lg border border-primary/30 bg-primary/5">
-                <div className="flex items-center gap-2 mb-3">
-                  <AlertTriangle className="text-primary" size={18} />
-                  <h3 className="font-heading text-base font-semibold text-foreground">Emergency Support</h3>
-                </div>
-                <p className="text-xs text-muted-foreground mb-4">
-                  For critical infrastructure issues requiring immediate attention.
-                </p>
-                <div className="space-y-2">
-                  <a href="tel:+919747676906" className="flex items-center gap-2 text-sm text-primary hover:underline">
-                    <Phone size={14} /> Call now
-                  </a>
-                  <a href="https://wa.me/919747676906?text=Emergency%20support%20needed" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-green-400 hover:underline">
-                    <MessageCircle size={14} /> WhatsApp Emergency
-                  </a>
-                </div>
               </div>
             </div>
           </div>
