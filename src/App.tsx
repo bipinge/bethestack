@@ -17,6 +17,11 @@ import AdminCaseStudies from "./pages/admin/AdminCaseStudies";
 import AdminCaseStudyForm from "./pages/admin/AdminCaseStudyForm";
 import AdminSelectedWork from "./pages/admin/AdminSelectedWork";
 import AdminSelectedWorkForm from "./pages/admin/AdminSelectedWorkForm";
+import LinuxServerManagement from "./pages/LinuxServerManagement";
+import HostingControlPanelManagement from "./pages/HostingControlPanelManagement";
+import CmsInfrastructureManagement from "./pages/CmsInfrastructureManagement";
+import BackupDisasterRecovery from "./pages/BackupDisasterRecovery";
+import ServerMigrationOnboarding from "./pages/ServerMigrationOnboarding";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -49,6 +54,11 @@ const App = () => (
           <Route path="/admin/case-studies/:id" element={<AdminCaseStudyForm />} />
           <Route path="/admin/selected-work" element={<AdminSelectedWork />} />
           <Route path="/admin/selected-work/:id" element={<AdminSelectedWorkForm />} />
+          <Route path="/linux-server-management" element={<LinuxServerManagement />} />
+          <Route path="/hosting-control-panel-management" element={<HostingControlPanelManagement />} />
+          <Route path="/cms-infrastructure-management" element={<CmsInfrastructureManagement />} />
+          <Route path="/backup-disaster-recovery-management" element={<BackupDisasterRecovery />} />
+          <Route path="/server-migration-onboarding" element={<ServerMigrationOnboarding />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

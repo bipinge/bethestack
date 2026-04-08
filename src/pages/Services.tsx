@@ -186,6 +186,35 @@ const Services = () => (
       </div>
     </section>
 
+    {/* Dedicated Service Pages */}
+    <section className="py-16">
+      <div className="container mx-auto px-4 md:px-6">
+        <h2 className="font-heading text-2xl font-bold text-foreground mb-3">Explore Dedicated Service Pages</h2>
+        <p className="text-muted-foreground mb-8 max-w-2xl">Deep-dive into specific operational areas with detailed scope, platform coverage, and engagement information.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            { label: "Linux Server Management", to: "/linux-server-management", desc: "Provisioning, hardening, patching, monitoring, and operational support for Linux environments." },
+            { label: "Hosting Control Panel Management", to: "/hosting-control-panel-management", desc: "cPanel, Plesk, DirectAdmin deployment, optimization, and lifecycle management." },
+            { label: "WordPress & CMS Infrastructure", to: "/cms-infrastructure-management", desc: "Server-side management for WordPress, Joomla, Drupal, and custom CMS platforms." },
+            { label: "Backup & Disaster Recovery", to: "/backup-disaster-recovery-management", desc: "Backup strategy, recovery validation, and disaster recovery planning." },
+            { label: "Server Migration & Onboarding", to: "/server-migration-onboarding", desc: "Managed migrations with planning, cutover support, and post-move stabilization." },
+          ].map((page) => (
+            <Link
+              key={page.to}
+              to={page.to}
+              className="group p-5 rounded-lg border border-border bg-card hover:border-primary/30 hover:bg-surface-hover transition-all duration-300"
+            >
+              <h3 className="font-heading text-sm font-semibold text-foreground mb-1.5 group-hover:text-primary transition-colors">{page.label}</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed mb-3">{page.desc}</p>
+              <span className="inline-flex items-center gap-1 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                View details <ArrowRight size={12} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section className="py-24 bg-card">
       <div className="container mx-auto px-4 md:px-6 text-center">
         <h2 className="font-heading text-3xl font-bold mb-4">Not sure which service fits?</h2>
