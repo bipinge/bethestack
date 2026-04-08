@@ -54,6 +54,11 @@ const App = () => (
           <Route path="/admin/case-studies/:id" element={<AdminCaseStudyForm />} />
           <Route path="/admin/selected-work" element={<AdminSelectedWork />} />
           <Route path="/admin/selected-work/:id" element={<AdminSelectedWorkForm />} />
+          <Route path="/linux-server-management" element={<LinuxServerManagement />} />
+          <Route path="/hosting-control-panel-management" element={<HostingControlPanelManagement />} />
+          <Route path="/cms-infrastructure-management" element={<CmsInfrastructureManagement />} />
+          <Route path="/backup-disaster-recovery-management" element={<BackupDisasterRecovery />} />
+          <Route path="/server-migration-onboarding" element={<ServerMigrationOnboarding />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
