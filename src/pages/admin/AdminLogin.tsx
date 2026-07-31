@@ -25,13 +25,14 @@ const AdminLogin = () => {
       return;
     }
 
-    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin");
-    if (roleError || isAdmin !== true) {
+    const isAdmin = await checkIsAdmin();
+    if (!isAdmin) {
       await supabase.auth.signOut();
       setError("This account does not have admin access");
       setLoading(false);
       return;
     }
+
 
     setLoading(false);
     navigate("/admin");
