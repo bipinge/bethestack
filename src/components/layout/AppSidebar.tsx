@@ -84,7 +84,7 @@ const AppSidebar = () => {
 
         {!collapsed && (
           <SidebarGroup>
-            <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Service Areas</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-xs text-sidebar-foreground font-bold uppercase tracking-widest">Service Areas</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {serviceLinks.map((item) => (
