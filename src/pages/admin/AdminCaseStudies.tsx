@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { isAdminLoggedIn, getCaseStudies, deleteCaseStudy, saveCaseStudy, type CaseStudy } from "@/lib/case-studies-store";
+import { getCaseStudies, deleteCaseStudy, saveCaseStudy, type CaseStudy } from "@/lib/case-studies-store";
+import { useRequireAdmin, adminSignOut } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Plus, Edit, Trash2, Eye, EyeOff, Star, StarOff } from "lucide-react";
 
 const AdminCaseStudies = () => {
+  const { loading, isAdmin } = useRequireAdmin();
   const navigate = useNavigate();
   const [items, setItems] = useState<CaseStudy[]>([]);
 
   useEffect(() => {
-    if (!isAdminLoggedIn()) navigate("/admin/login");
     setItems(getCaseStudies());
   }, [navigate]);
 
@@ -31,6 +32,8 @@ const AdminCaseStudies = () => {
     saveCaseStudy({ ...cs, isFeatured: !cs.isFeatured });
     refresh();
   };
+
+  if (loading || !isAdmin) return null;
 
   return (
     <div className="min-h-screen bg-background">

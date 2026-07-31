@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { isAdminLoggedIn, getCaseStudies, saveCaseStudy, SERVICE_CATEGORIES, type CaseStudy } from "@/lib/case-studies-store";
+import { getCaseStudies, saveCaseStudy, SERVICE_CATEGORIES, type CaseStudy } from "@/lib/case-studies-store";
+import { useRequireAdmin, adminSignOut } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,13 +33,13 @@ const empty: CaseStudy = {
 };
 
 const AdminCaseStudyForm = () => {
+  const { loading, isAdmin } = useRequireAdmin();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const isNew = id === "new";
   const [form, setForm] = useState<CaseStudy>(empty);
 
   useEffect(() => {
-    if (!isAdminLoggedIn()) { navigate("/admin/login"); return; }
     if (!isNew && id) {
       const found = getCaseStudies().find((c) => c.id === id);
       if (found) setForm(found);
@@ -59,6 +60,8 @@ const AdminCaseStudyForm = () => {
     saveCaseStudy(form);
     navigate("/admin/case-studies");
   };
+
+  if (loading || !isAdmin) return null;
 
   return (
     <div className="min-h-screen bg-background">

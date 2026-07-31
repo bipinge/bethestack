@@ -1,14 +1,15 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { isAdminLoggedIn, adminLogout, getCaseStudies, getSelectedWork } from "@/lib/case-studies-store";
+import { adminLogout, getCaseStudies, getSelectedWork } from "@/lib/case-studies-store";
+import { useRequireAdmin, adminSignOut } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { BookOpen, Briefcase, LogOut, Plus } from "lucide-react";
 
 const AdminDashboard = () => {
+  const { loading, isAdmin } = useRequireAdmin();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isAdminLoggedIn()) navigate("/admin/login");
   }, [navigate]);
 
   const cs = getCaseStudies();
@@ -17,10 +18,12 @@ const AdminDashboard = () => {
   const draftCS = cs.filter((c) => c.status === "draft").length;
   const publishedSW = sw.filter((s) => s.status === "published").length;
 
-  const handleLogout = () => {
-    adminLogout();
+  const handleLogout = async () => {
+    await adminSignOut();
     navigate("/admin/login");
   };
+
+  if (loading || !isAdmin) return null;
 
   return (
     <div className="min-h-screen bg-background">
