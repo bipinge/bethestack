@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { checkIsAdmin } from "@/hooks/use-admin-auth";
 import { Lock } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
@@ -25,13 +26,14 @@ const AdminLogin = () => {
       return;
     }
 
-    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin");
-    if (roleError || isAdmin !== true) {
+    const isAdmin = await checkIsAdmin();
+    if (!isAdmin) {
       await supabase.auth.signOut();
       setError("This account does not have admin access");
       setLoading(false);
       return;
     }
+
 
     setLoading(false);
     navigate("/admin");

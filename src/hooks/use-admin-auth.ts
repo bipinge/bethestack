@@ -4,9 +4,23 @@ import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Server-verified admin check.
- * The session is validated by the auth server and the admin role is resolved
- * by a server-side security definer function — never by a client-side flag.
+ * The role is read from the user_roles table, which is protected by row-level
+ * security so a user can only ever see their own roles — never a client flag.
  */
+export async function checkIsAdmin(): Promise<boolean> {
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) return false;
+
+  const { data, error } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userData.user.id)
+    .eq("role", "admin")
+    .maybeSingle();
+
+  return !error && !!data;
+}
+
 export function useAdminAuth() {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -15,20 +29,13 @@ export function useAdminAuth() {
     let active = true;
 
     const check = async () => {
-      const { data: userData } = await supabase.auth.getUser();
-      if (!userData.user) {
-        if (active) {
-          setIsAdmin(false);
-          setLoading(false);
-        }
-        return;
-      }
-      const { data, error } = await supabase.rpc("is_admin");
+      const result = await checkIsAdmin();
       if (active) {
-        setIsAdmin(!error && data === true);
+        setIsAdmin(result);
         setLoading(false);
       }
     };
+
 
     const { data: sub } = supabase.auth.onAuthStateChange(() => {
       setLoading(true);
