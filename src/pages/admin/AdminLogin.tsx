@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { checkIsAdmin } from "@/hooks/use-admin-auth";
 import { Lock } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
