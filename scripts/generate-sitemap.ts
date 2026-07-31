@@ -23,6 +23,13 @@ const entries: SitemapEntry[] = [
   { path: "/cms-infrastructure-management", changefreq: "monthly", priority: "0.8" },
   { path: "/backup-disaster-recovery-management", changefreq: "monthly", priority: "0.8" },
   { path: "/server-migration-onboarding", changefreq: "monthly", priority: "0.8" },
+  { path: "/pricing", changefreq: "monthly", priority: "0.8" },
+  { path: "/process", changefreq: "monthly", priority: "0.7" },
+  { path: "/faq", changefreq: "monthly", priority: "0.7" },
+  { path: "/security", changefreq: "yearly", priority: "0.5" },
+  { path: "/sla", changefreq: "yearly", priority: "0.5" },
+  { path: "/privacy", changefreq: "yearly", priority: "0.3" },
+  { path: "/terms", changefreq: "yearly", priority: "0.3" },
 ]
 
 function generateSitemap(entries: SitemapEntry[]) {

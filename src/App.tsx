@@ -22,6 +22,13 @@ import HostingControlPanelManagement from "./pages/HostingControlPanelManagement
 import CmsInfrastructureManagement from "./pages/CmsInfrastructureManagement";
 import BackupDisasterRecovery from "./pages/BackupDisasterRecovery";
 import ServerMigrationOnboarding from "./pages/ServerMigrationOnboarding";
+import Pricing from "./pages/Pricing";
+import Process from "./pages/Process";
+import FAQ from "./pages/FAQ";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import SLA from "./pages/SLA";
+import Security from "./pages/Security";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -74,6 +81,13 @@ const App = () => (
           <Route path="/cms-infrastructure-management" element={<CmsInfrastructureManagement />} />
           <Route path="/backup-disaster-recovery-management" element={<BackupDisasterRecovery />} />
           <Route path="/server-migration-onboarding" element={<ServerMigrationOnboarding />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/process" element={<Process />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/sla" element={<SLA />} />
+          <Route path="/security" element={<Security />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
