@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { isAdminLoggedIn, getSelectedWork, deleteSelectedWork, saveSelectedWork, type SelectedWork } from "@/lib/case-studies-store";
+import { getSelectedWork, deleteSelectedWork, saveSelectedWork, type SelectedWork } from "@/lib/case-studies-store";
+import { useRequireAdmin } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Plus, Edit, Trash2, Eye, EyeOff } from "lucide-react";
 
 const AdminSelectedWork = () => {
+  const { loading, isAdmin } = useRequireAdmin();
   const navigate = useNavigate();
   const [items, setItems] = useState<SelectedWork[]>([]);
 
   useEffect(() => {
-    if (!isAdminLoggedIn()) navigate("/admin/login");
     setItems(getSelectedWork());
   }, [navigate]);
 
@@ -26,6 +27,8 @@ const AdminSelectedWork = () => {
     saveSelectedWork({ ...sw, status: sw.status === "published" ? "draft" : "published" });
     refresh();
   };
+
+  if (loading || !isAdmin) return null;
 
   return (
     <div className="min-h-screen bg-background">

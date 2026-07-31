@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { isAdminLoggedIn, getSelectedWork, saveSelectedWork, SERVICE_CATEGORIES, type SelectedWork } from "@/lib/case-studies-store";
+import { getSelectedWork, saveSelectedWork, SERVICE_CATEGORIES, type SelectedWork } from "@/lib/case-studies-store";
+import { useRequireAdmin } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,13 +25,13 @@ const empty: SelectedWork = {
 };
 
 const AdminSelectedWorkForm = () => {
+  const { loading, isAdmin } = useRequireAdmin();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const isNew = id === "new";
   const [form, setForm] = useState<SelectedWork>(empty);
 
   useEffect(() => {
-    if (!isAdminLoggedIn()) { navigate("/admin/login"); return; }
     if (!isNew && id) {
       const found = getSelectedWork().find((s) => s.id === id);
       if (found) setForm(found);
@@ -51,6 +52,8 @@ const AdminSelectedWorkForm = () => {
     saveSelectedWork(form);
     navigate("/admin/selected-work");
   };
+
+  if (loading || !isAdmin) return null;
 
   return (
     <div className="min-h-screen bg-background">

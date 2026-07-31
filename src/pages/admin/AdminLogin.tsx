@@ -2,23 +2,39 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { adminLogin } from "@/lib/case-studies-store";
+import { supabase } from "@/integrations/supabase/client";
 import { Lock } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
 const AdminLogin = () => {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (adminLogin(username, password)) {
-      navigate("/admin");
-    } else {
+    setError("");
+    setLoading(true);
+
+    const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+    if (signInError) {
       setError("Invalid credentials");
+      setLoading(false);
+      return;
     }
+
+    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin");
+    if (roleError || isAdmin !== true) {
+      await supabase.auth.signOut();
+      setError("This account does not have admin access");
+      setLoading(false);
+      return;
+    }
+
+    setLoading(false);
+    navigate("/admin");
   };
 
   return (
@@ -32,19 +48,32 @@ const AdminLogin = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4 p-6 rounded-lg border border-border bg-card">
           <div>
-            <label className="text-sm font-medium text-foreground mb-1.5 block">Username</label>
-            <Input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="admin" className="bg-background border-border" required />
+            <label className="text-sm font-medium text-foreground mb-1.5 block">Email</label>
+            <Input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="bg-background border-border"
+              required
+            />
           </div>
           <div>
             <label className="text-sm font-medium text-foreground mb-1.5 block">Password</label>
-            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="bg-background border-border" required />
+            <Input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="bg-background border-border"
+              required
+            />
           </div>
           {error && <p className="text-sm text-destructive">{error}</p>}
-          <Button variant="hero" className="w-full" type="submit">
-            <Lock size={14} className="mr-1" /> Sign In
+          <Button variant="hero" className="w-full" type="submit" disabled={loading}>
+            <Lock size={14} className="mr-1" /> {loading ? "Signing in…" : "Sign In"}
           </Button>
         </form>
-
       </div>
     </div>
   );
