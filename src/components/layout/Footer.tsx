@@ -4,8 +4,8 @@ import logo from "@/assets/bts-logo.jpg";
 const Footer = () => (
   <footer className="border-t border-border bg-card">
     <div className="container mx-auto px-4 md:px-6 py-16">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-        <div className="md:col-span-2">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-10">
+        <div className="col-span-2">
           <div className="flex items-center gap-2.5 mb-3">
             <img src={logo} alt="Beyond the Stack" className="h-8 w-auto rounded-sm" loading="lazy" />
             <h3 className="font-heading text-lg font-bold text-foreground">Beyond the Stack</h3>
@@ -20,9 +20,30 @@ const Footer = () => (
           <ul className="space-y-2">
             {[
               { label: "Services", to: "/services" },
+              { label: "Pricing", to: "/pricing" },
+              { label: "Process", to: "/process" },
+              { label: "FAQ", to: "/faq" },
               { label: "Case Studies", to: "/case-studies" },
               { label: "About", to: "/about" },
               { label: "Contact", to: "/contact" },
+            ].map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold text-foreground mb-4">Company</h4>
+          <ul className="space-y-2">
+            {[
+              { label: "Security & Trust", to: "/security" },
+              { label: "Service Levels", to: "/sla" },
+              { label: "Privacy Policy", to: "/privacy" },
+              { label: "Terms of Service", to: "/terms" },
             ].map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className="text-sm text-muted-foreground hover:text-primary transition-colors">
