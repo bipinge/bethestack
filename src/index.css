@@ -6,47 +6,47 @@
 
 @layer base {
   :root {
-    --background: 220 20% 5%;
-    --foreground: 210 15% 92%;
+    --background: 0 0% 100%;
+    --foreground: 150 25% 12%;
 
-    --card: 220 17% 9%;
-    --card-foreground: 210 15% 92%;
+    --card: 140 40% 98%;
+    --card-foreground: 150 25% 12%;
 
-    --popover: 220 17% 9%;
-    --popover-foreground: 210 15% 92%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 25% 12%;
 
-    --primary: 210 100% 55%;
+    --primary: 142 55% 40%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 15% 14%;
-    --secondary-foreground: 210 15% 85%;
+    --secondary: 140 35% 95%;
+    --secondary-foreground: 150 25% 18%;
 
-    --muted: 215 12% 14%;
-    --muted-foreground: 215 12% 50%;
+    --muted: 140 25% 96%;
+    --muted-foreground: 150 12% 40%;
 
-    --accent: 210 100% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 140 45% 92%;
+    --accent-foreground: 150 30% 18%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 215 15% 16%;
-    --input: 215 15% 16%;
-    --ring: 210 100% 55%;
+    --border: 140 20% 88%;
+    --input: 140 20% 88%;
+    --ring: 142 55% 40%;
 
     --radius: 0.5rem;
 
-    --surface-hover: 215 15% 12%;
-    --glow: 210 100% 55%;
+    --surface-hover: 140 35% 95%;
+    --glow: 142 60% 45%;
 
-    --sidebar-background: 220 20% 5%;
-    --sidebar-foreground: 210 15% 92%;
-    --sidebar-primary: 210 100% 55%;
+    --sidebar-background: 140 40% 97%;
+    --sidebar-foreground: 150 25% 15%;
+    --sidebar-primary: 142 55% 40%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 215 15% 14%;
-    --sidebar-accent-foreground: 210 15% 92%;
-    --sidebar-border: 215 15% 16%;
-    --sidebar-ring: 210 100% 55%;
+    --sidebar-accent: 140 35% 92%;
+    --sidebar-accent-foreground: 150 25% 15%;
+    --sidebar-border: 140 20% 88%;
+    --sidebar-ring: 142 55% 40%;
   }
 }
 
@@ -66,18 +66,18 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-emerald-500;
   }
 
   .grid-pattern {
     background-image:
-      linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      linear-gradient(rgba(34, 139, 84, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 139, 84, 0.05) 1px, transparent 1px);
     background-size: 60px 60px;
   }
 
   .glow-sm {
-    box-shadow: 0 0 20px -5px hsl(var(--glow) / 0.15);
+    box-shadow: 0 0 20px -5px hsl(var(--glow) / 0.18);
   }
 
   .glow-md {
