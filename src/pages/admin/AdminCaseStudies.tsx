@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getCaseStudies, deleteCaseStudy, saveCaseStudy, type CaseStudy } from "@/lib/case-studies-store";
-import { useRequireAdmin, adminSignOut } from "@/hooks/use-admin-auth";
+import { useRequireAdmin } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Plus, Edit, Trash2, Eye, EyeOff, Star, StarOff } from "lucide-react";
 

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { getCaseStudies, saveCaseStudy, SERVICE_CATEGORIES, type CaseStudy } from "@/lib/case-studies-store";
-import { useRequireAdmin, adminSignOut } from "@/hooks/use-admin-auth";
+import { useRequireAdmin } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
