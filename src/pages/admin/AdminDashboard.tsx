@@ -9,8 +9,8 @@ const AdminDashboard = () => {
   const { loading, isAdmin } = useRequireAdmin();
   const navigate = useNavigate();
 
-  useEffect(() => {
-  }, [navigate]);
+
+
 
   const cs = getCaseStudies();
   const sw = getSelectedWork();
