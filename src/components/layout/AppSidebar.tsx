@@ -21,13 +21,16 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Server, ArrowRightLeft, ShieldCheck, Lightbulb, Rocket, Headset,
-  BookOpen, Users, Mail, ArrowRight, AlertTriangle, MessageCircle,
+  BookOpen, Users, Mail, ArrowRight, AlertTriangle, MessageCircle, Tag, Workflow, HelpCircle,
 } from "lucide-react";
 import logo from "@/assets/bts-logo.jpg";
 
 const mainNav = [
   { title: "Services", url: "/services", icon: Server },
+  { title: "Pricing", url: "/pricing", icon: Tag },
+  { title: "Process", url: "/process", icon: Workflow },
   { title: "Case Studies", url: "/case-studies", icon: BookOpen },
+  { title: "FAQ", url: "/faq", icon: HelpCircle },
   { title: "About", url: "/about", icon: Users },
   { title: "Contact", url: "/contact", icon: Mail },
 ];

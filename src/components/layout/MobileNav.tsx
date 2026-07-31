@@ -6,7 +6,10 @@ import logo from "@/assets/bts-logo.jpg";
 
 const navLinks = [
   { label: "Services", to: "/services" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Process", to: "/process" },
   { label: "Case Studies", to: "/case-studies" },
+  { label: "FAQ", to: "/faq" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
