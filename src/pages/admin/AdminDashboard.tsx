@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+
 import { Link, useNavigate } from "react-router-dom";
-import { adminLogout, getCaseStudies, getSelectedWork } from "@/lib/case-studies-store";
+import { getCaseStudies, getSelectedWork } from "@/lib/case-studies-store";
 import { useRequireAdmin, adminSignOut } from "@/hooks/use-admin-auth";
 import { Button } from "@/components/ui/button";
 import { BookOpen, Briefcase, LogOut, Plus } from "lucide-react";
