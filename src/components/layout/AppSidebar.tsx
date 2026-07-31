@@ -60,7 +60,7 @@ const AppSidebar = () => {
         </div>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-xs text-sidebar-foreground font-bold uppercase tracking-widest">Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainNav.map((item) => (
@@ -69,11 +69,11 @@ const AppSidebar = () => {
                     <NavLink
                       to={item.url}
                       end={item.url === "/"}
-                      className="hover:bg-sidebar-accent/50 text-sidebar-foreground/70"
-                      activeClassName="bg-sidebar-accent text-sidebar-primary font-medium"
+                      className="hover:bg-sidebar-accent/50 text-sidebar-foreground font-semibold"
+                      activeClassName="bg-sidebar-accent text-sidebar-primary font-bold"
                     >
                       <item.icon className="mr-2 h-4 w-4" />
-                      {!collapsed && <span className="text-sm">{item.title}</span>}
+                      {!collapsed && <span className="text-sm font-semibold">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -84,7 +84,7 @@ const AppSidebar = () => {
 
         {!collapsed && (
           <SidebarGroup>
-            <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Service Areas</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-xs text-sidebar-foreground font-bold uppercase tracking-widest">Service Areas</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {serviceLinks.map((item) => (
@@ -92,10 +92,10 @@ const AppSidebar = () => {
                     <SidebarMenuButton asChild>
                       <Link
                         to={item.url}
-                        className="text-xs text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors"
+                        className="text-xs text-sidebar-foreground font-semibold hover:text-sidebar-primary hover:bg-sidebar-accent/50 transition-colors"
                       >
                         <item.icon className="mr-2 h-3.5 w-3.5" />
-                        <span>{item.title}</span>
+                        <span className="font-semibold">{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -108,12 +108,12 @@ const AppSidebar = () => {
         {/* Emergency Support */}
         {!collapsed && (
           <SidebarGroup>
-            <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Emergency</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-xs text-sidebar-foreground font-bold uppercase tracking-widest">Emergency</SidebarGroupLabel>
             <SidebarGroupContent>
               <div className="px-3 space-y-2">
                 <a
                   href="mailto:priority@bethestack.com"
-                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-primary transition-colors"
+                  className="flex items-center gap-2 text-xs text-sidebar-foreground font-semibold hover:text-sidebar-primary transition-colors"
                 >
                   <AlertTriangle className="h-3.5 w-3.5" />
                   priority@bethestack.com
@@ -125,7 +125,7 @@ const AppSidebar = () => {
                       window.tidioChatApi.open();
                     }
                   }}
-                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-primary transition-colors"
+                  className="flex items-center gap-2 text-xs text-sidebar-foreground font-semibold hover:text-sidebar-primary transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   Live Chat
