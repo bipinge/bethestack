@@ -108,12 +108,12 @@ const AppSidebar = () => {
         {/* Emergency Support */}
         {!collapsed && (
           <SidebarGroup>
-            <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Emergency</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-xs text-sidebar-foreground font-bold uppercase tracking-widest">Emergency</SidebarGroupLabel>
             <SidebarGroupContent>
               <div className="px-3 space-y-2">
                 <a
                   href="mailto:priority@bethestack.com"
-                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-primary transition-colors"
+                  className="flex items-center gap-2 text-xs text-sidebar-foreground font-semibold hover:text-sidebar-primary transition-colors"
                 >
                   <AlertTriangle className="h-3.5 w-3.5" />
                   priority@bethestack.com
@@ -125,7 +125,7 @@ const AppSidebar = () => {
                       window.tidioChatApi.open();
                     }
                   }}
-                  className="flex items-center gap-2 text-xs text-sidebar-foreground/60 hover:text-sidebar-primary transition-colors"
+                  className="flex items-center gap-2 text-xs text-sidebar-foreground font-semibold hover:text-sidebar-primary transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   Live Chat
