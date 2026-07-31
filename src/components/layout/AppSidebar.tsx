@@ -92,10 +92,10 @@ const AppSidebar = () => {
                     <SidebarMenuButton asChild>
                       <Link
                         to={item.url}
-                        className="text-xs text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors"
+                        className="text-xs text-sidebar-foreground font-semibold hover:text-sidebar-primary hover:bg-sidebar-accent/50 transition-colors"
                       >
                         <item.icon className="mr-2 h-3.5 w-3.5" />
-                        <span>{item.title}</span>
+                        <span className="font-semibold">{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
