@@ -271,29 +271,10 @@ export function deleteSelectedWork(id: string): void {
   localStorage.setItem(SW_KEY, JSON.stringify(all));
 }
 
-// Auth
-const AUTH_KEY = "bts_admin_auth";
-const ADMIN_CREDENTIALS = { username: "admin", password: "6Hp8B4V#uu8O" };
+// Admin authentication is handled by the backend auth service and a
+// server-side admin role check (see src/hooks/use-admin-auth.ts).
+// No credentials or session flags are stored in client code.
 
-export function adminLogin(username: string, password: string): boolean {
-  if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
-    localStorage.setItem(AUTH_KEY, JSON.stringify({ loggedIn: true, ts: Date.now() }));
-    return true;
-  }
-  return false;
-}
-
-export function isAdminLoggedIn(): boolean {
-  const stored = localStorage.getItem(AUTH_KEY);
-  if (!stored) return false;
-  const data = JSON.parse(stored);
-  // Session expires after 24h
-  return data.loggedIn && Date.now() - data.ts < 86400000;
-}
-
-export function adminLogout(): void {
-  localStorage.removeItem(AUTH_KEY);
-}
 
 export const SERVICE_CATEGORIES = [
   "Infrastructure & Operations",
