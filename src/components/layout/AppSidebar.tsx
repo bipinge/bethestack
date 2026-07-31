@@ -60,7 +60,7 @@ const AppSidebar = () => {
         </div>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="text-xs text-muted-foreground/60 uppercase tracking-widest">Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-xs text-sidebar-foreground font-bold uppercase tracking-widest">Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainNav.map((item) => (
